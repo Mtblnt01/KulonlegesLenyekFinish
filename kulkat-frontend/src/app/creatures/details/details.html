@@ -1,0 +1,30 @@
+<h2>Lény részletei</h2>
+
+<div *ngIf="loading">Betöltés...</div>
+
+<div *ngIf="!loading && creature">
+  <p><strong>ID:</strong> {{ creature.id }}</p>
+  <p><strong>Név:</strong> {{ creature.name }}</p>
+  <p><strong>Kategória:</strong> {{ creature.category?.name || 'Nincs megadva' }}</p>
+  <p><strong>Származás:</strong> {{ creature.origin || 'Nincs megadva' }}</p>
+  <p><strong>Veszélyességi szint:</strong> {{ creature.danger_level }}/10</p>
+  <p><strong>Mágikus:</strong> {{ creature.is_magical ? 'Igen' : 'Nem' }}</p>
+  <p><strong>Leírás:</strong> {{ creature.description }}</p>
+
+  <div *ngIf="creature.abilities && creature.abilities.length > 0">
+    <h3>Képességek:</h3>
+    <ul>
+      <li *ngFor="let ability of creature.abilities">
+        {{ ability.name }} - {{ ability.description }} (Erő: {{ ability.power_level }}/10)
+      </li>
+    </ul>
+  </div>
+
+  <div *ngIf="creature.image">
+    <img [src]="creature.image" alt="Creature image" class="preview" />
+  </div>
+
+  <button (click)="edit()">Szerkesztés</button>
+  <button (click)="openGallery()">Galéria</button>
+  <button class="danger" (click)="delete()">Törlés</button>
+</div>

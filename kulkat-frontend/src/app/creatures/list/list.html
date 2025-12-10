@@ -1,0 +1,30 @@
+<h2>Különleges lények listája</h2>
+
+<div *ngIf="loading">Betöltés...</div>
+
+<button (click)="createNew()" *ngIf="!loading">Új lény hozzáadása</button>
+
+<table *ngIf="!loading">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Név</th>
+      <th>Kategória</th>
+      <th>Veszélyesség</th>
+      <th>Műveletek</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let creature of creatures">
+      <td>{{ creature.id }}</td>
+      <td>{{ creature.name }}</td>
+      <td>{{ creature.category?.name || 'Nincs megadva' }}</td>
+      <td>{{ creature.danger_level }}/10</td>
+      <td>
+        <button (click)="view(creature.id)">Megnyitás</button>
+        <button (click)="edit(creature.id)">Szerkesztés</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

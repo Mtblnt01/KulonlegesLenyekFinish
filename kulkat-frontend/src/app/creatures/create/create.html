@@ -1,0 +1,30 @@
+<h2>Új lény létrehozása</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+  <label>Név *</label>
+  <input type="text" formControlName="name" required />
+
+  <label>Kategória ID (1-5)</label>
+  <input type="number" formControlName="category_id" min="1" max="5" />
+  <small>1=Mitológiai, 2=Mágikus, 3=Óriások, 4=Sárkányok, 5=Éjszakai</small>
+
+  <label>Leírás</label>
+  <textarea formControlName="description" rows="4"></textarea>
+
+  <label>Származás</label>
+  <input type="text" formControlName="origin" placeholder="pl. Kárpátok" />
+
+  <label>Veszélyességi szint (1-10)</label>
+  <input type="number" formControlName="danger_level" min="1" max="10" />
+
+  <label>
+    <input type="checkbox" formControlName="is_magical" />
+    Mágikus lény
+  </label>
+
+  <button type="submit">Létrehozás</button>
+</form>
+
+<p *ngIf="success" class="success">✅ Sikeresen létrehozva! Átirányítás...</p>
+<p *ngIf="error" class="error">❌ {{ error }}</p>
